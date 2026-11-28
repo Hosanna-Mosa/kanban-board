@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kanban Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Kanban Board</h1>
+    <button id="themeBtn" type="button">Dark mode</button>
+  </header>
+
+  <section class="toolbar">
+    <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks">
+    <select id="filter" aria-label="Filter by priority">
+      <option value="all">All priorities</option>
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+    </select>
+    <button id="addBtn" class="primary" type="button">+ Add task</button>
+  </section>
+
+  <section class="progress">
+    <div class="track"><div id="bar"></div></div>
+    <span id="progressText"></span>
+  </section>
+
+  <main id="board"></main>
+
+  <dialog id="dialog">
+    <form id="form">
+      <h2 id="formTitle">Add task</h2>
+      <label>Title <input id="title" required maxlength="80"></label>
+      <label>Description <textarea id="desc" rows="3" maxlength="300"></textarea></label>
+      <label>Priority
+        <select id="priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </label>
+      <label>Due date <input id="due" type="date"></label>
+      <label>Column <select id="column"></select></label>
+      <div class="actions">
+        <button id="cancelBtn" type="button">Cancel</button>
+        <button class="primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" hidden>
+    <span>Task deleted</span>
+    <button id="undoBtn" type="button">Undo</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
